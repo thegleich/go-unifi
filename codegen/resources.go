@@ -417,6 +417,12 @@ func customizeBaseType(resource *Resource) {
 			// Removed in v7, retaining for backwards compatibility
 			baseType.Fields["MdnsEnabled"] = NewFieldInfo("MdnsEnabled", "mdns_enabled", "bool", "", "", false, false, "")
 		}
+
+		if resource.StructName == "SettingMdns" {
+			// Added after 9.3.45; the controller derives each network's mdns_enabled from these
+			baseType.Fields["EnabledFor"] = NewFieldInfo("EnabledFor", "enabled_for", "string", createValidations(false, validation{v: oneOf, params: []string{"all", "some", "none"}}), "all|some|none", true, false, "")
+			baseType.Fields["EnabledForNetworkIDs"] = NewFieldInfo("EnabledForNetworkIDs", "enabled_for_network_ids", "string", "", "", true, true, "")
+		}
 	case resource.StructName == "Device":
 		baseType.Fields[" MAC"] = NewFieldInfo("MAC", "mac", "string", createValidations(false, validation{v: mac}), "", true, false, "")
 		baseType.Fields["Adopted"] = NewFieldInfo("Adopted", "adopted", "bool", "", "", false, false, "")
